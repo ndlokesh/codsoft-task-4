@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS // Taste Intelligence Engine</title>
+  <meta name="description" content="NEXUS — AI-powered hybrid recommendation system with neural profile builder, collaborative filtering, and taste DNA analysis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══ 1. BOOT SEQUENCE INTRO ══ -->
+  <section id="boot-screen">
+    <div class="boot-terminal">
+      <div class="boot-header">
+        <span class="mono">SYSTEM STATUS: <span style="color:#00F5FF">ONLINE</span></span>
+        <span class="mono">NEXUS.CORE // v1.0.0</span>
+      </div>
+      <div class="boot-log-container" id="boot-log"></div>
+    </div>
+    <div class="enter-btn-container" id="enter-container">
+      <button class="cyber-btn pulse-btn" id="enter-nexus-btn">[ ENTER NEXUS ]</button>
+    </div>
+  </section>
+
+  <!-- ══ MAIN APP ══ -->
+  <main id="app-container" class="hidden">
+
+    <!-- ── 2. WIZARD ── -->
+    <section id="wizard-view" class="step-card">
+      <div class="wizard-title-block">
+        <h2 id="wizard-step-title">Neural Profile Builder</h2>
+        <p class="mono step-indicator" id="wizard-step-indicator">Phase 1 // Select Target Domain</p>
+        <div class="wizard-progress-bar">
+          <div class="progress-track"></div>
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-dot active" id="dot-1"></div>
+          <div class="progress-dot" id="dot-2"></div>
+          <div class="progress-dot" id="dot-3"></div>
+        </div>
+      </div>
+
+      <!-- STEP 1: DOMAIN -->
+      <div id="wizard-step-1" class="wizard-step-content">
+        <p class="step-description">Establish the domain database of your neural analysis profile:</p>
+        <div class="domain-grid">
+          <div class="domain-tile" data-domain="cinema" tabindex="0" role="button" aria-pressed="false">
+            <div class="domain-icon">🎬</div>
+            <span>Cinema</span>
+            <small class="mono">15 titles</small>
+          </div>
+          <div class="domain-tile" data-domain="literature" tabindex="0" role="button" aria-pressed="false">
+            <div class="domain-icon">📚</div>
+            <span>Literature</span>
+            <small class="mono">15 books</small>
+          </div>
+          <div class="domain-tile" data-domain="commerce" tabindex="0" role="button" aria-pressed="false">
+            <div class="domain-icon">🛒</div>
+            <span>Commerce</span>
+            <small class="mono">15 products</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: RATE SEEDS -->
+      <div id="wizard-step-2" class="wizard-step-content hidden">
+        <p class="step-description">Feed item evaluations into the taste logic matrices:</p>
+        <div class="rating-arena">
+          <div class="card-wrapper" id="seed-card-wrapper"></div>
+        </div>
+        <div class="swipe-buttons">
+          <button class="cyber-btn btn-hate" id="btn-hate">✕ Not For Me</button>
+          <button class="cyber-btn btn-skip" id="btn-skip">— Skip</button>
+          <button class="cyber-btn btn-love" id="btn-love">♥ Love It</button>
+        </div>
+        <div class="rating-progress-wrap">
+          <p class="mono" id="rating-counter">rated: 0 / 5</p>
+          <div class="rating-progress-bar"><div class="rating-progress-fill" id="rating-progress-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- STEP 3: SLIDERS -->
+      <div id="wizard-step-3" class="wizard-step-content hidden">
+        <p class="step-description">Calibrate the vector parameters of the filtering network:</p>
+        <div class="sliders-container">
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="slider-title">Familiarity Vector</span>
+              <span class="slider-val-readout mono" id="val-familiarity">Balanced</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="cyber-slider" id="slider-familiarity">
+            <div class="slider-ticks"><span>Mainstream</span><span>Balanced</span><span>Underground</span></div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="slider-title">Mood Spectrum</span>
+              <span class="slider-val-readout mono" id="val-mood">Balanced</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="cyber-slider" id="slider-mood">
+            <div class="slider-ticks"><span>Lighthearted</span><span>Neutral</span><span>Intense</span></div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="slider-title">Era Coefficient</span>
+              <span class="slider-val-readout mono" id="val-era">Modern</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="cyber-slider" id="slider-era">
+            <div class="slider-ticks"><span>Classic</span><span>Transitional</span><span>Contemporary</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-footer-buttons">
+        <button class="cyber-btn secondary hidden" id="wizard-prev-btn">&lt; BACK</button>
+        <button class="cyber-btn" id="wizard-next-btn" style="margin-left:auto">NEXT &gt;</button>
+        <button class="cyber-btn hidden compute-btn" id="wizard-compute-btn" style="margin-left:auto">⚡ COMPUTE MY NEXUS</button>
+      </div>
+    </section>
+
+    <!-- ── 3. LOADING SCREEN ── -->
+    <section id="loading-view" class="hidden">
+      <div class="radar-sonar-pulse">
+        <div class="radar-beam"></div>
+        <div class="radar-center"></div>
+      </div>
+      <div class="loading-text-spinner mono" id="loading-status-text">Mapping taste vectors...</div>
+      <div class="loading-sub mono">Hybrid engine computing...</div>
+    </section>
+
+    <!-- ── 4. DASHBOARD ── -->
+    <section id="dashboard-view" class="hidden">
+
+      <!-- HEADER -->
+      <header class="dashboard-header">
+        <div class="logo-block">
+          <h1>NEXUS</h1>
+          <span class="mono badge-pill">TASTE INTELLIGENCE DASHBOARD</span>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="search-block">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" class="search-input mono" placeholder="Search items, tags, genres..." autocomplete="off">
+            <button class="search-clear-btn hidden" id="search-clear-btn" title="Clear search">✕</button>
+          </div>
+          <div class="search-filter-chips" id="search-filter-chips">
+            <button class="filter-chip active" data-filter="all">ALL</button>
+            <button class="filter-chip" data-filter="Sci-Fi">Sci-Fi</button>
+            <button class="filter-chip" data-filter="Action">Action</button>
+            <button class="filter-chip" data-filter="Drama">Drama</button>
+            <button class="filter-chip" data-filter="Cerebral">Cerebral</button>
+            <button class="filter-chip" data-filter="Underground">Underground</button>
+          </div>
+        </div>
+
+        <div class="dashboard-header-widgets">
+          <div class="intel-saved-counter" id="saved-counter-trigger" role="button" tabindex="0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span class="mono">SAVED: <strong id="saved-count">0</strong></span>
+          </div>
+          <button class="cyber-btn secondary" id="recalibrate-trigger">RE-CALIBRATE</button>
+        </div>
+      </header>
+
+      <!-- BODY -->
+      <div class="dashboard-body">
+
+        <!-- LEFT: TASTE DNA -->
+        <div class="left-panel">
+          <div class="dna-card">
+            <h2 class="panel-title">◈ Taste DNA</h2>
+            <div class="radar-chart-container">
+              <svg viewBox="0 0 100 100" id="radar-chart-svg"></svg>
+            </div>
+            <div class="archetype-box">
+              <span class="mono label-tiny">TASTE ARCHETYPE</span>
+              <h3 id="archetype-name">Analyzing...</h3>
+            </div>
+            <div class="sim-minds-box mono">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span><strong id="sim-minds-count">412</strong> minds like yours</span>
+            </div>
+            <div class="domain-badge-row">
+              <span class="mono label-tiny">DOMAIN</span>
+              <span class="domain-badge mono" id="domain-badge-label">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: RECS + GRAPH -->
+        <div class="right-panel">
+
+          <!-- RECOMMENDATIONS -->
+          <div class="recommendations-box">
+            <div class="recs-header-row">
+              <h2 class="panel-title" id="recs-title">◈ Recommended Intel</h2>
+              <span class="mono rec-count-badge" id="rec-count-badge">10 results</span>
+            </div>
+            <div id="search-no-results" class="search-no-results hidden">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <p class="mono">No matches found for your query.</p>
+            </div>
+            <div class="recs-scroll-row" id="recs-container"></div>
+          </div>
+
+          <!-- SIGNAL MAP -->
+          <div class="signal-map-box">
+            <h2 class="panel-title">◈ Collaborative Signal Map</h2>
+            <p class="panel-sub">You share taste DNA with these profile clusters. Hover nodes to reveal shared preferences.</p>
+            <div class="signal-graph-container" id="signal-graph">
+              <svg id="network-svg" width="100%" height="100%"></svg>
+              <div class="node-tooltip" id="node-tooltip-card">
+                <div class="node-tooltip-title" id="tooltip-archetype">THE VISIONARY</div>
+                <div class="mono" id="tooltip-similarity" style="color:var(--primary-accent)">Similarity: 92%</div>
+                <div id="tooltip-shared" class="tooltip-sub">// Also loved: Arrival</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="minimal-footer">
+        <span class="mono">&gt; NEXUS v1.0 // Taste Intelligence Engine // Hybrid: Content (60%) + Collaborative (40%)</span>
+        <span class="footer-cursor"></span>
+      </footer>
+
+    </section>
+  </main>
+
+  <!-- ══ SAVED INTEL DRAWER ══ -->
+  <div id="drawer-overlay"></div>
+  <aside id="saved-drawer">
+    <div class="drawer-header">
+      <h3 class="panel-title">◈ Saved Intel</h3>
+      <button class="close-drawer-btn" id="close-drawer" aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-search">
+      <div class="search-input-wrap mini">
+        <svg class="search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="drawer-search-input" class="search-input mono" placeholder="Filter saved..." autocomplete="off">
+      </div>
+    </div>
+    <div class="drawer-content" id="saved-drawer-items">
+      <p class="empty-drawer-text mono">No active intel bookmarked.</p>
+    </div>
+    <div class="drawer-footer">
+      <button class="cyber-btn full-width" id="download-report-btn">⬇ DOWNLOAD INTEL REPORT</button>
+      <button class="cyber-btn secondary full-width" id="clear-saved-btn" style="margin-top:0.5rem">✕ CLEAR ALL SAVED</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
